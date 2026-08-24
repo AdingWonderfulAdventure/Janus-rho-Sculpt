@@ -1,0 +1,39 @@
+{
+  "coordinate_frame": "heavy_atom_world_coords_minus_ligand_center_world_xyz",
+  "grid_origin_local_xyz_values": [
+    [
+      -11.75,
+      -11.75,
+      -11.75
+    ]
+  ],
+  "grid_spacing_xyz_values": [
+    [
+      0.5,
+      0.5,
+      0.5
+    ]
+  ],
+  "grid_shape_values": [
+    [
+      48,
+      48,
+      48
+    ]
+  ],
+  "grid_origin_local_xyz": [
+    -11.75,
+    -11.75,
+    -11.75
+  ],
+  "grid_spacing_xyz": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "grid_shape": [
+    48,
+    48,
+    48
+  ]
+}

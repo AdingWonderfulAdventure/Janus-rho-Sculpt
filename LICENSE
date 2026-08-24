@@ -1,0 +1,44 @@
+Janus-ρ Sculpt (JRS) Research Use License
+
+Copyright (c) 2026 Janus-ρ Sculpt (JRS) Team
+
+Permission is granted to use, copy, modify, and redistribute this software,
+model weights, configuration files, documentation, and example files for
+non-commercial academic research and educational purposes only, subject to the
+conditions below.
+
+Permitted uses include:
+
+1. Academic research, teaching, and non-commercial evaluation.
+2. Reproduction, extension, and benchmarking of the associated research work.
+3. Non-commercial modification and redistribution, provided that this license
+   notice is included and any modifications are clearly indicated.
+
+The following uses are not permitted without prior written permission from the
+copyright holder:
+
+1. Commercial use of any kind, including use in commercial products, services,
+   consulting, contract research, internal commercial research and development,
+   or revenue-generating workflows.
+2. Sale, sublicense, lease, or commercial redistribution of the software, model
+   weights, derived models, generated datasets, or substantially similar
+   derivative works.
+3. Use of the software or model weights to train, fine-tune, validate, or
+   operate commercial models, products, or services.
+4. Removal or alteration of this license notice or attribution information.
+
+Any publication, presentation, or public report using this material should cite
+the associated Janus-ρ Sculpt (JRS) work and acknowledge the use of this
+codebase and its model weights.
+
+Example protein and ligand files are provided only for demonstration of the
+pipeline. They may be subject to their original database or source terms, and
+users are responsible for complying with those terms.
+
+This material is provided "as is", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose, and non-infringement. In no event shall the
+copyright holder or contributors be liable for any claim, damages, or other
+liability arising from the use of this material.
+
+For commercial licensing or other permissions, contact the Janus-ρ Sculpt (JRS) Team.

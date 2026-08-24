@@ -1,0 +1,83 @@
+model:
+  type: diffusion_mu_dit_zero
+  use_ema: true
+  stage1_checkpoint: ../stage1/checkpoints/stage1.pt
+  stage2_checkpoint: checkpoints/stage2.pt
+  latent_stats_path: data/latent_stats.pt
+  pocket_in_channels: 5
+  pocket_feat_channels: 192
+  dim: 768
+  depth: 12
+  heads: 12
+  timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  time_emb_dim: 128
+  pocket_emb_dim: 512
+  cond_emb_dim: 256
+  cross_attn_layers: 4
+  use_global_pocket_adaln: true
+  use_relative_distance_bias: true
+  rel_pos_num_rbf: 32
+  rel_pos_max_dist: 9.0
+  lambda_diff: 10.0
+  lambda_decode: 1.0
+  decode_fg_weight: 25.0
+  decode_fg_threshold: 0.05
+  decode_t_threshold: 0.25
+  cond_drop_prob: 0.1
+
+sampling:
+  ddim_steps: 100
+  cfg_scale: 1.5
+  ddim_eta: 0.0
+  seed: 20260625
+
+data:
+  data_dir: data/stage2
+  split: val
+  batch_size: 8
+  num_workers: 4
+  max_samples: 0
+
+output:
+  output_dir: outputs/stage2
+  pred_file_name: ligand_ED_pred.npy
+
+postprocess:
+  enabled: true
+  low_value_threshold: 0.003
+  strong_threshold: 0.05
+  spatial_mode: bbox
+  bbox_margin_vox: 5
+  dilate_margin_vox: 5
+  remove_nonfinite: true
+  pocket_ed_file_name: pocket_ED.npy
+  pocket_threshold: 0.15
+  pocket_core_dilate_vox: 0
+  pocket_core_action: zero
+  grid_spacing_a: 0.5
+  pocket_shell_attenuation_mode: smoothstep
+  pocket_shell_inner_a: 1.0
+  pocket_shell_outer_a: 2.25
+  pocket_shell_min_scale: 0.02
+  save_dtype: same
+
+training:
+  stage1_target_mode: mu
+  target_cache_dir: null
+  save_dir: runs/stage2
+  exp_name: null
+  batch_size: 128
+  epochs: 200
+  lr: 0.0001
+  warmup_steps: 1000
+  min_lr_ratio: 0.01
+  weight_decay: 0.0001
+  num_workers: 8
+  grad_clip: 1.0
+  so3_aug_prob: 0.5
+  so3_tensor_axis_order: xyz
+  val_freq: 1
+  seed: 42
+  ema_decay: 0.999

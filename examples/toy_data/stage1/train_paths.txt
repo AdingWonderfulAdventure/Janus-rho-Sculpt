@@ -1,0 +1,8 @@
+../examples/toy_data/stage1/samples/toy_000
+../examples/toy_data/stage1/samples/toy_001
+../examples/toy_data/stage1/samples/toy_002
+../examples/toy_data/stage1/samples/toy_003
+../examples/toy_data/stage1/samples/toy_004
+../examples/toy_data/stage1/samples/toy_005
+../examples/toy_data/stage1/samples/toy_006
+../examples/toy_data/stage1/samples/toy_007

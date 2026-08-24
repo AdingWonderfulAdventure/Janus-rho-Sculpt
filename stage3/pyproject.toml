@@ -1,0 +1,12 @@
+[project]
+name = "stage3"
+version = "0.0.0"
+requires-python = ">=3.10,<3.11"
+description = "Stage3 ED-conditioned molecule generation"
+authors = [
+    { name = "Janus-ρ Sculpt (JRS) Team" }
+]
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"

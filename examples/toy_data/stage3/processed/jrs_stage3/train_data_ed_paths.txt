@@ -1,0 +1,8 @@
+../examples/toy_data/stage3/ed_grids/toy_000/ligand_ED.npy
+../examples/toy_data/stage3/ed_grids/toy_001/ligand_ED.npy
+../examples/toy_data/stage3/ed_grids/toy_002/ligand_ED.npy
+../examples/toy_data/stage3/ed_grids/toy_003/ligand_ED.npy
+../examples/toy_data/stage3/ed_grids/toy_004/ligand_ED.npy
+../examples/toy_data/stage3/ed_grids/toy_005/ligand_ED.npy
+../examples/toy_data/stage3/ed_grids/toy_006/ligand_ED.npy
+../examples/toy_data/stage3/ed_grids/toy_007/ligand_ED.npy

@@ -1,0 +1,143 @@
+checkpointing:
+  every_n_epochs: 1
+  monitor: val_total_loss
+  save_last: true
+  save_top_k: 6
+dataset:
+  atom_map:
+  - C
+  - N
+  - O
+  - F
+  - P
+  - S
+  - Cl
+  - Br
+  - I
+  charge_values:
+  - -1
+  - 0
+  - 1
+  confs_per_mol: null
+  cube_rotation_augmentation: true
+  dataset_name: jrs_stage3
+  dataset_size: null
+  processed_data_dir: data/processed/jrs_stage3
+  use_ed_frame: true
+  use_ed_grid: true
+interpolant_scheduler:
+  schedule_type:
+    a: linear
+    c: linear
+    e: linear
+    x: linear
+lr_scheduler:
+  base_lr: 0.0001
+  restart_interval: 0
+  restart_type: linear
+  warmup_length: 0.0
+  weight_decay: 1.0e-12
+mol_fm:
+  distort_p: 0.7
+  distort_t: 0.25
+  ed_volume_dim: 32
+  explicit_aromaticity: false
+  fake_atom_boundary_dist: 1.4
+  fake_atom_boundary_frac: 0.3
+  fake_atom_boundary_noise: 0.2
+  fake_atom_p: 0.3
+  fake_atom_support_threshold: 0.8
+  frozen_ed_backbone_ckpt: ../stage1/checkpoints/stage1.pt
+  global_ed_dim: 64
+  parameterization: ctmc
+  prior_config:
+    a:
+      align: false
+      kwargs: {}
+      type: ctmc
+    c:
+      align: false
+      kwargs: {}
+      type: ctmc
+    e:
+      align: false
+      kwargs: {}
+      type: ctmc
+    x:
+      align: true
+      align_permutation: true
+      align_rigid_body: false
+      kwargs:
+        build_threshold: 1.0
+        component_atom_ratio: 6.0
+        cov_eps: 0.0001
+        cov_scale: 0.5
+        fit_points: 4096
+        max_components: 8
+        method: em
+        min_dist_a: 0.45
+        weight_mode: uniform
+      type: ed-gmm
+  support_08_loss_weight: 10.0
+  support_08_threshold: 0.8
+  time_scaled_loss: true
+  total_loss_weights:
+    a: 0.4
+    c: 1.0
+    e: 2.0
+    x: 3.0
+  use_global_ed: true
+training:
+  batch_size: 192
+  ema_decay: 0.9999
+  evaluation:
+    val_loss_interval: 1.0
+  matmul_precision: high
+  max_num_edges: 60000
+  num_workers: 24
+  output_dir: runs/stage3
+  run_name: local
+  pin_memory: true
+  prefetch_factor: 4
+  train_num_workers: 24
+  trainer_args:
+    accelerator: gpu
+    accumulate_grad_batches: 1
+    devices: 1
+    limit_val_batches: 1.0
+    max_epochs: 20
+    num_nodes: 1
+    precision: bf16-mixed
+    strategy: auto
+  val_num_workers: 4
+vector_field:
+  a_token_dim: 64
+  attention: false
+  c_token_dim: 64
+  convs_per_update: 1
+  e_token_dim: 64
+  high_confidence_threshold: 0.9
+  local_ed_clip_max: 1.0
+  local_ed_patch_radius_vox: 1
+  local_ed_threshold: 0.8
+  message_norm: sum
+  n_cp_feats: 4
+  n_expansion_gvps: 3
+  n_heads: 32
+  n_hidden_edge_feats: 128
+  n_hidden_scalars: 256
+  n_message_gvps: 3
+  n_molecule_updates: 6
+  n_recycles: 1
+  n_update_gvps: 3
+  n_vec_channels: 32
+  rbf_dim: 32
+  rbf_dmax: 10
+  s_message_dim: null
+  self_conditioning: true
+  separate_mol_updaters: true
+  stochasticity: 30.0
+  time_embedding_dim: 64
+  update_edge_w_distance: true
+  use_local_ed_stats: true
+  v_message_dim: null

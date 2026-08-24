@@ -1,0 +1,62 @@
+{
+  "n_samples": 10,
+  "train_samples": 8,
+  "val_samples": 2,
+  "grid_shape": [
+    48,
+    48,
+    48
+  ],
+  "sdf_dir": "examples/toy_data/input_sdfs",
+  "sdf_source": "chembl",
+  "stage1_train_list": "examples/toy_data/stage1/train_paths.txt",
+  "stage1_val_list": "examples/toy_data/stage1/val_paths.txt",
+  "stage3_processed_dir": "examples/toy_data/stage3/processed/jrs_stage3",
+  "stage2": {
+    "sample_count": 10,
+    "train_samples": 8,
+    "val_samples": 2,
+    "samples": [
+      {
+        "sample_id": "sample_000",
+        "source_case": "2pzf/pocket_0"
+      },
+      {
+        "sample_id": "sample_001",
+        "source_case": "5mu9/pocket_0"
+      },
+      {
+        "sample_id": "sample_002",
+        "source_case": "5xe1/pocket_0"
+      },
+      {
+        "sample_id": "sample_003",
+        "source_case": "9d3y/pocket_0"
+      },
+      {
+        "sample_id": "sample_004",
+        "source_case": "6fox/pocket_0"
+      },
+      {
+        "sample_id": "sample_005",
+        "source_case": "5qic/pocket_0"
+      },
+      {
+        "sample_id": "sample_006",
+        "source_case": "7ezd/pocket_0"
+      },
+      {
+        "sample_id": "sample_007",
+        "source_case": "6qdj/pocket_0"
+      },
+      {
+        "sample_id": "sample_008",
+        "source_case": "5hle/pocket_0"
+      },
+      {
+        "sample_id": "sample_009",
+        "source_case": "4pci/pocket_0"
+      }
+    ]
+  }
+}

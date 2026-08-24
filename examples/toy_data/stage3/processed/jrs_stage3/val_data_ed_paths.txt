@@ -1,0 +1,2 @@
+../examples/toy_data/stage3/ed_grids/toy_008/ligand_ED.npy
+../examples/toy_data/stage3/ed_grids/toy_009/ligand_ED.npy

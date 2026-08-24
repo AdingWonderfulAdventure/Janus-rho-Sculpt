@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Build outputs
+build/
+dist/
+
+# Logs and scratch files
+*.log
+tmp/
+_tmp_*/
+tmp_*/
+
+# Data, checkpoints, and generated artifacts
+/data/
+/checkpoints/
+/experiments/
+/analysis_outputs/
+/outputs/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.sdf
+*.pdb
+
+# Weight-package targets are released outside Git.
+!stage1/checkpoints/
+!stage1/checkpoints/.gitkeep
+!stage2/checkpoints/
+!stage2/checkpoints/.gitkeep
+!stage2/data/
+!stage2/data/.gitkeep
+!stage2/configs/
+!stage2/configs/stage2.yml
+!stage3/checkpoints/
+!stage3/checkpoints/.gitkeep
+!stage3/data/
+!stage3/data/processed/
+!stage3/data/processed/jrs_stage3/
+!stage3/data/processed/jrs_stage3/.gitkeep
+!stage3/data/processed/jrs_stage3/grid_meta.json
+!stage3/data/priors/
+!stage3/data/priors/**
+
+# Release examples and smoke-test outputs
+!examples/
+!examples/**
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

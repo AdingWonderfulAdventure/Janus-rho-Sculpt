@@ -1,0 +1,9 @@
+[project]
+name = "jrs"
+version = "0.0.0"
+requires-python = ">=3.10"
+description = "Physically informed starting distributions for three-dimensional molecular generation."
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"

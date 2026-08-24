@@ -1,0 +1,34 @@
+# Local weights restored from the Zenodo archive.
+/checkpoints/*
+!/checkpoints/.gitkeep
+
+# Large processed training data. Keep the small public grid metadata file.
+/data/processed/*
+!/data/processed/jrs_stage3/
+!/data/processed/jrs_stage3/.gitkeep
+!/data/processed/jrs_stage3/grid_meta.json
+
+# Keep small chemical priors in Git.
+!/data/priors/
+!/data/priors/**
+
+# Runtime outputs.
+/outputs/
+/runs/
+/runs_*/
+/logs/
+
+# Python/build artifacts.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Local editor files.
+.vscode/
+.idea/
+.ipynb_checkpoints/

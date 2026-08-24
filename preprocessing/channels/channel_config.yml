@@ -1,0 +1,83 @@
+global:
+  spacing: 0.5
+  grid_size: 12.0
+  n_voxels: 48
+esp:
+  enabled: true
+  method: united_atom
+  reduce:
+    command: reduce
+    flags: -Quiet
+  coulomb:
+    dielectric: 4.0
+    cutoff: 15.0
+    ke: 332.0636
+  normalization:
+    method: tanh
+    scale_factor: 50.0
+    clip_range:
+      - -10
+      - 10
+hydrophobicity:
+  enabled: true
+  sigma: 1.0
+  hydrophobic_atoms:
+    - CG
+    - CG1
+    - CG2
+    - CD
+    - CD1
+    - CD2
+    - CE
+    - CE1
+    - CE2
+    - CE3
+    - CZ
+    - CZ2
+    - CZ3
+    - CH2
+  exclude_polar_carbons:
+    ASP:
+      - CG
+    GLU:
+      - CD
+    ASN:
+      - CG
+    GLN:
+      - CD
+    ARG:
+      - CZ
+hbond_donors:
+  enabled: true
+  sigma: 1.0
+  donor_atoms:
+    - N
+    - NZ
+    - NH1
+    - NH2
+    - NE
+    - NE1
+    - ND1
+    - NE2
+    - OG
+    - OG1
+    - OH
+    - SG
+hbond_acceptors:
+  enabled: true
+  sigma: 1.0
+  acceptor_atoms:
+    - O
+    - OD1
+    - OD2
+    - OE1
+    - OE2
+    - OG
+    - OG1
+    - OH
+    - ND1
+    - NE2
+output:
+  format: separate
+  dtype: float32
+  update_metadata: true

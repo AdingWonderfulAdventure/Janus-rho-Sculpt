@@ -1,0 +1,31 @@
+# Global Stage3 single-ED inference config.
+# This file is paired with configs/models/global.yml and checkpoints/global.ckpt.
+# CLI arguments override these values.
+
+# sbdd: use predicted ED as input and predict atom count from ED.
+# lbdd: use ground-truth ED as input and ground-truth atom count from n_atoms or gt_sdf.
+design_mode: sbdd
+model_variant: global
+
+ed_input: null
+output_dir: outputs/global
+model_config: configs/models/global.yml
+checkpoint: checkpoints/global.ckpt
+device: cuda:0
+seed: 20260623
+
+repeats: 10
+n_timesteps: 250
+stochasticity: null
+high_confidence_threshold: null
+
+# SBDD default: n_atoms null -> predict atom count from ED.
+# LBDD: set n_atoms directly or provide gt_sdf to derive heavy atom count.
+n_atoms: null
+gt_sdf: null
+count_min: 4
+count_max: 35
+
+final_chem_correction:
+  enabled: false
+  last_steps: 20
