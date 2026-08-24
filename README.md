@@ -63,6 +63,9 @@ PY
 
 Download the release archives from the Zenodo record.
 
+- Record: https://zenodo.org/records/21966300
+- DOI: https://doi.org/10.5281/zenodo.21966300
+
 | archive | contents | size |
 | --- | --- | --- |
 | `jrs_weights_v1.tar.gz` | Stage1, Stage2, and Stage3 weights | 486M |
