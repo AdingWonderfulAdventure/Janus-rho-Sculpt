@@ -1040,41 +1040,31 @@ class Stage3(pl.LightningModule):
 
 
 
+            # Compute unreduced losses before applying time-dependent weights.
+            # Coordinate losses are typically [N, 3], while categorical losses
+            # are [N]. Keep weighting elementwise to avoid accidental [N, N]
+            # broadcasting for discrete features.
+            target = targets[feat]
+            raw_loss = self.loss_fn_dict[feat](vf_output[feat], target)
+
             if self.time_scaled_loss:
-
                 weight = time_weights[:, feat_idx]
-
                 if feat == 'e':
-
                     weight = weight[edge_batch_idx][upper_edge_mask]
-
                 else:
-
                     weight = weight[node_batch_idx]
 
-                weight = weight.unsqueeze(-1)
+                if raw_loss.ndim == weight.ndim + 1:
+                    weight = weight.unsqueeze(-1)
+                elif raw_loss.ndim != weight.ndim:
+                    raise RuntimeError(
+                        f"Unexpected loss/weight shapes for {feat}: "
+                        f"loss={tuple(raw_loss.shape)}, weight={tuple(weight.shape)}"
+                    )
 
+                losses[feat] = (raw_loss * weight).mean()
             else:
-
-                weight = 1.0
-
-
-
-            
-
-            target = targets[feat]
-
-            losses[feat] = self.loss_fn_dict[feat](vf_output[feat], target)*weight
-
-
-
-            
-
-            
-
-            if self.time_scaled_loss:
-
-                losses[feat] = losses[feat].mean()
+                losses[feat] = raw_loss
 
 
 
