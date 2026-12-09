@@ -326,7 +326,7 @@ def write_sdf(path: Path, molecules: list[Chem.Mol | None]) -> int:
 
     writer = Chem.SDWriter(str(path))
 
-    writer.SetKekulize(False)
+    writer.SetKekulize(True)
 
     written = 0
 
@@ -561,4 +561,3 @@ def main() -> None:
 if __name__ == "__main__":
 
     main()
-
