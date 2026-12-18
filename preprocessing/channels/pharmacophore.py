@@ -65,21 +65,19 @@ class HydrophobicityCalculator:
 
         grid_shape = grid_coords.shape[:3]
         grid_flat = grid_coords.reshape(-1, 3)
-
-
-        diff = grid_flat[:, np.newaxis, :] - atom_coords[np.newaxis, :, :]
-        distances = np.linalg.norm(diff, axis=2)
-
-
-        gaussian_values = np.exp(-distances**2 / (2 * self.sigma**2))
-
-
-        grid_flat_values = np.sum(gaussian_values, axis=1)
-
-
-        grid_3d = grid_flat_values.reshape(grid_shape)
-
-        return grid_3d
+        atom_coords = np.asarray(atom_coords)
+        value_dtype = np.result_type(grid_flat.dtype, atom_coords.dtype)
+        if not np.issubdtype(value_dtype, np.floating):
+            value_dtype = np.dtype(np.float64)
+        grid_flat_values = np.empty(grid_flat.shape[0], dtype=value_dtype)
+        for start in range(0, grid_flat.shape[0], 4096):
+            stop = min(start + 4096, grid_flat.shape[0])
+            diff = grid_flat[start:stop, np.newaxis, :] - atom_coords[np.newaxis, :, :]
+            distances = np.linalg.norm(diff, axis=2)
+            grid_flat_values[start:stop] = np.sum(
+                np.exp(-distances**2 / (2 * self.sigma**2)), axis=1
+            )
+        return grid_flat_values.reshape(grid_shape)
 
 
 class HBondDonorCalculator:
@@ -125,13 +123,18 @@ class HBondDonorCalculator:
 
         grid_shape = grid_coords.shape[:3]
         grid_flat = grid_coords.reshape(-1, 3)
-
-        diff = grid_flat[:, np.newaxis, :] - atom_coords[np.newaxis, :, :]
-        distances = np.linalg.norm(diff, axis=2)
-
-        gaussian_values = np.exp(-distances**2 / (2 * self.sigma**2))
-        grid_flat_values = np.sum(gaussian_values, axis=1)
-
+        atom_coords = np.asarray(atom_coords)
+        value_dtype = np.result_type(grid_flat.dtype, atom_coords.dtype)
+        if not np.issubdtype(value_dtype, np.floating):
+            value_dtype = np.dtype(np.float64)
+        grid_flat_values = np.empty(grid_flat.shape[0], dtype=value_dtype)
+        for start in range(0, grid_flat.shape[0], 4096):
+            stop = min(start + 4096, grid_flat.shape[0])
+            diff = grid_flat[start:stop, np.newaxis, :] - atom_coords[np.newaxis, :, :]
+            distances = np.linalg.norm(diff, axis=2)
+            grid_flat_values[start:stop] = np.sum(
+                np.exp(-distances**2 / (2 * self.sigma**2)), axis=1
+            )
         return grid_flat_values.reshape(grid_shape)
 
 
@@ -178,11 +181,16 @@ class HBondAcceptorCalculator:
 
         grid_shape = grid_coords.shape[:3]
         grid_flat = grid_coords.reshape(-1, 3)
-
-        diff = grid_flat[:, np.newaxis, :] - atom_coords[np.newaxis, :, :]
-        distances = np.linalg.norm(diff, axis=2)
-
-        gaussian_values = np.exp(-distances**2 / (2 * self.sigma**2))
-        grid_flat_values = np.sum(gaussian_values, axis=1)
-
+        atom_coords = np.asarray(atom_coords)
+        value_dtype = np.result_type(grid_flat.dtype, atom_coords.dtype)
+        if not np.issubdtype(value_dtype, np.floating):
+            value_dtype = np.dtype(np.float64)
+        grid_flat_values = np.empty(grid_flat.shape[0], dtype=value_dtype)
+        for start in range(0, grid_flat.shape[0], 4096):
+            stop = min(start + 4096, grid_flat.shape[0])
+            diff = grid_flat[start:stop, np.newaxis, :] - atom_coords[np.newaxis, :, :]
+            distances = np.linalg.norm(diff, axis=2)
+            grid_flat_values[start:stop] = np.sum(
+                np.exp(-distances**2 / (2 * self.sigma**2)), axis=1
+            )
         return grid_flat_values.reshape(grid_shape)

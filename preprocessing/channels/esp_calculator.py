@@ -192,29 +192,24 @@ class ESPCalculator:
                            grid_coords: np.ndarray) -> np.ndarray:
         grid_shape = grid_coords.shape[:3]
         grid_flat = grid_coords.reshape(-1, 3)
-
-
-        diff = grid_flat[:, np.newaxis, :] - coords[np.newaxis, :, :]
-        distances = np.linalg.norm(diff, axis=2)
-
-
-        distances = np.maximum(distances, 0.5)
-
-
-        mask = distances <= self.cutoff
-        distances = np.where(mask, distances, np.inf)
-
-
-        esp_contributions = (self.ke * charges[np.newaxis, :] /
-                            (self.dielectric * distances))
-
-
-        esp_flat = np.sum(esp_contributions, axis=1)
-
-
-        esp_grid = esp_flat.reshape(grid_shape)
-
-        return esp_grid
+        coords = np.asarray(coords)
+        charges = np.asarray(charges)
+        esp_flat = np.empty(
+            grid_flat.shape[0],
+            dtype=np.result_type(grid_flat, coords, charges, np.float64),
+        )
+        # Preserve the original Coulomb formula and cutoff while bounding memory.
+        chunk_size = 4096
+        for start in range(0, grid_flat.shape[0], chunk_size):
+            stop = min(start + chunk_size, grid_flat.shape[0])
+            diff = grid_flat[start:stop, np.newaxis, :] - coords[np.newaxis, :, :]
+            distances = np.linalg.norm(diff, axis=2)
+            distances = np.maximum(distances, 0.5)
+            distances = np.where(distances <= self.cutoff, distances, np.inf)
+            esp_flat[start:stop] = np.sum(
+                self.ke * charges[np.newaxis, :] / (self.dielectric * distances), axis=1
+            )
+        return esp_flat.reshape(grid_shape)
 
     def _normalize(self, esp_grid: np.ndarray) -> np.ndarray:
         if self.norm_method == 'tanh':
