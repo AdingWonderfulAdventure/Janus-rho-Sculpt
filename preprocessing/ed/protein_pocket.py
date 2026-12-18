@@ -157,6 +157,7 @@ def main():
         "grid_size": float(calculator.grid_size),
         "spacing": float(calculator.spacing),
         "resolution": float(calculator.resolution),
+        "occupancy": float(calculator.occupancy),
         "mask_radius": float(calculator.mask_radius),
         "ed_stats": {"pocket_ED": grid_stats(pocket_ed)},
     }

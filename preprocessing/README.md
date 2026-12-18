@@ -2,6 +2,8 @@
 
 Preprocessing builds ligand ED arrays, receptor pocket ED arrays, and Stage2 conditioning channels.
 
+ED calculation uses a uniform atomic occupancy of `1.0` for both receptor pockets and ligands. Set `ed_calculation.occupancy` in `ed/config.yml` to change this uniform value. Generated `metadata.json` records the occupancy used for ED calculation. Regenerate existing ED arrays and their conditioning channels to apply this setting to previously processed samples.
+
 ## ED Arrays
 
 From a ligand sample list:

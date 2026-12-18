@@ -52,6 +52,9 @@ class EDCalculator:
         self.grid_size = config.get('grid_size', 12.0)
         self.spacing = config.get('spacing', 0.5)
         self.resolution = config.get('resolution', 2.0)
+        self.occupancy = float(config.get('occupancy', 1.0))
+        if not 0.0 <= self.occupancy <= 1.0:
+            raise ValueError('ED occupancy must be between 0 and 1')
         self.water_cutoff = config.get('water_cutoff', 6.0)
         self.metal_cutoff = config.get('metal_cutoff', 5.0)
         self.key_metals = config.get('key_metals', ['ZN', 'MG', 'CA', 'FE', 'MN', 'CO', 'NI', 'CU'])
@@ -121,7 +124,7 @@ class EDCalculator:
             scatterer = xray.scatterer(
                 label=atom.name,
                 site=site_frac,
-                occupancy=atom.occ,
+                occupancy=self.occupancy,
                 b=15.0,
                 scattering_type=element
             )
@@ -757,6 +760,7 @@ class EDCalculator:
                 'grid_size': self.grid_size,
                 'spacing': self.spacing,
                 'resolution': self.resolution,
+                'occupancy': self.occupancy,
                 'mask_radius': self.mask_radius
             }
         }
