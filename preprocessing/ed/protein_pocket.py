@@ -135,7 +135,15 @@ def main():
     pocket_model, grid_coords, pocket_ed = calculate_pocket_ed(calculator, cif_model, center, pocket_cutoff)
     structures_dir = output_dir / "structures"
     structures_dir.mkdir(parents=True, exist_ok=True)
-    pocket_model.get_hierarchy().write_mmcif_file(str(structures_dir / "pocket.cif"))
+    pocket_h = pocket_model.get_hierarchy().deep_copy()
+    for m in pocket_h.models():
+        for ch in m.chains():
+            for rg in ch.residue_groups():
+                for ag in rg.atom_groups():
+                    ag.altloc = ""
+                    for atom in ag.atoms():
+                        atom.occ = 1.0
+    pocket_h.write_mmcif_file(str(structures_dir / "pocket.cif"))
     write_arrays(
         output_dir,
         {

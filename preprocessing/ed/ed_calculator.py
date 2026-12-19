@@ -46,6 +46,51 @@ def create_artificial_cell(cif_model, padding=15.0, return_shift=False):
     return cif_model
 
 
+def select_single_conformer_model(cif_model):
+    """Select one primary altloc conformer per residue and normalize altloc='' and occ=1.0."""
+    from scitbx.array_family import flex
+
+    hierarchy = cif_model.get_hierarchy()
+    n_atoms = cif_model.get_number_of_atoms()
+    selection = flex.bool(n_atoms, False)
+
+    for model in hierarchy.models():
+        for chain in model.chains():
+            for rg in chain.residue_groups():
+                altloc_stats = {}
+                for ag in rg.atom_groups():
+                    alt = ag.altloc.strip()
+                    if alt == "":
+                        continue
+                    occ_sum, cnt = altloc_stats.get(alt, (0.0, 0))
+                    atoms = list(ag.atoms())
+                    altloc_stats[alt] = (occ_sum + sum(float(a.occ) for a in atoms), cnt + len(atoms))
+
+                selected_alt = None
+                if altloc_stats:
+                    selected_alt = min(
+                        altloc_stats.items(),
+                        key=lambda item: (-item[1][0], -item[1][1], item[0] != "A", item[0]),
+                    )[0]
+
+                for ag in rg.atom_groups():
+                    alt = ag.altloc.strip()
+                    if alt == "" or alt == selected_alt:
+                        for atom in ag.atoms():
+                            selection[atom.i_seq] = True
+
+    cleaned = cif_model.select(selection)
+    cleaned_h = cleaned.get_hierarchy()
+    for model in cleaned_h.models():
+        for chain in model.chains():
+            for rg in chain.residue_groups():
+                for ag in rg.atom_groups():
+                    ag.altloc = ""
+                    for atom in ag.atoms():
+                        atom.occ = 1.0
+    return cleaned
+
+
 class EDCalculator:
 
     def __init__(self, config: Dict[str, Any]):
@@ -224,6 +269,8 @@ class EDCalculator:
 
     def select_pocket_residues(self, cif_model, ligand_center: np.ndarray, cutoff: float = 12.0):
         from scitbx.array_family import flex
+
+        cif_model = select_single_conformer_model(cif_model)
 
 
         AMINO_ACIDS = {
@@ -564,7 +611,7 @@ class EDCalculator:
         }
 
     def process_sample(self, sample_info: Dict, output_dir: str) -> Dict[str, Any]:
-        cif_model = sample_info['cif_model']
+        cif_model = select_single_conformer_model(sample_info['cif_model'])
         ligand_center = sample_info['ligand_center']
 
         logger.info(f"Processing sample: {sample_info['pdb_id']}/pocket_{sample_info['pocket_id']}")
@@ -612,8 +659,10 @@ class EDCalculator:
 
                 if chain_id == ligand_chain and resname == ligand_resname.upper() and resseq == ligand_resnum:
                     local_selection[atom.i_seq] = True
-                    ligand_coords_original.append(coord)
-                    ligand_elements_original.append(atom.element.strip().upper())
+                    el_sym = atom.element.strip().upper()
+                    if el_sym not in ('H', 'D'):
+                        ligand_coords_original.append(coord)
+                        ligand_elements_original.append(el_sym)
 
                 elif resname in AMINO_ACIDS and dist <= pocket_cutoff:
                     local_selection[atom.i_seq] = True
